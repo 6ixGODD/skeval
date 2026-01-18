@@ -1,0 +1,147 @@
+[project]
+name = "skeval"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.9,<3.10"
+classifiers = [ "Programming Language :: Python :: 3 :: Only", "Programming Language :: Python :: 3.9" ]
+dependencies = [
+  "joblib>=1.5.3",
+  "matplotlib>=3.9.4",
+  "numpy>=2.0.2",
+  "pandas>=2.3.3",
+  "psutil>=7.2.1",
+  "scikit-learn>=1.6.1",
+  "scipy>=1.13.1",
+  "seaborn>=0.13.2",
+]
+
+[dependency-groups]
+dev = [
+  "pre-commit>=4.3",
+  "ruff>=0.14.13",
+]
+eval = [
+  "halo>=0.0.31",
+  "loguru>=0.7.3",
+  "pydantic>=2.12.5",
+  "typing-extensions>=4.15",
+]
+
+[tool.ruff]
+# Target Python version
+target-version = "py39"
+
+# Set the maximum line length and indent width
+line-length = 120
+indent-width = 4
+
+# Source directories to format and lint
+src = [ "common", "metalink" ]
+
+# Exclude a variety of commonly ignored directories
+exclude = [
+  ".bzr",
+  ".direnv",
+  ".eggs",
+  ".git",
+  ".git-rewrite",
+  ".hg",
+  ".ipynb_checkpoints",
+  ".mypy_cache",
+  ".nox",
+  ".pants.d",
+  ".pyenv",
+  ".pytest_cache",
+  ".pytype",
+  ".ruff_cache",
+  ".svn",
+  ".tox",
+  ".venv",
+  ".vscode",
+  "__pypackages__",
+  "_build",
+  "buck-out",
+  "build",
+  "dist",
+  "node_modules",
+  "site-packages",
+  "venv",
+]
+
+# Always exclude the specified paths, even if explicitly included
+force-exclude = true
+
+# Enable preview mode for more aggressive formatting
+format.preview = true
+# Indent with spaces rather than tabs (like Black)
+format.indent-style = "space"
+# Use double quotes for strings (like Black)
+format.quote-style = "double"
+# Automatically detect the appropriate line ending
+format.line-ending = "auto"
+# Respect magic trailing commas for multi-line structures (like Black)
+format.skip-magic-trailing-comma = false
+# Format docstring code snippets with a line length of 80
+format.docstring-code-line-length = 80
+# Enable reformatting of code snippets in docstrings
+format.docstring-code-format = true
+# Enable specific rule sets
+lint.select = [
+  "ARG", # flake8-unused-arguments
+  "B",   # flake8-bugbear (common bugs)
+  "C4",  # flake8-comprehensions (list/dict comprehensions)
+  "E",   # pycodestyle errors
+  "F",   # pyflakes
+  "I",   # isort (import sorting)
+  "N",   # pep8-naming (naming conventions)
+  "PLE", # pylint (code quality and complexity)
+  "PTH", # flake8-use-pathlib (prefer pathlib over os.path)
+  "RET", # flake8-return (return statements)
+  "RUF", # Ruff-specific rules
+  "SIM", # flake8-simplify (code simplification)
+  "W",   # pycodestyle warnings
+]
+# Ignore specific rules
+lint.ignore = [
+  "ARG002",  # like ctx, it is often required by framework signatures
+  "B008",    # Do not warn about function calls in default arguments
+  "E501",
+  "N801",
+  "N802",
+  "N803",
+  "N806",
+  "PLR0913",
+  "PLR2004",
+  "RUF001",  # There are some Chinese characters in comments and docstrings
+  "RUF012",
+]
+# Sort imports taking into account case sensitivity.
+lint.isort.case-sensitive = true
+# Combine as imports on the same line
+lint.isort.combine-as-imports = true
+# Force each import to be on its own line
+lint.isort.force-single-line = true
+# Sort imports alphabetically within sections
+lint.isort.force-sort-within-sections = true
+# Force import from statements with multiple members and at least one alias (e.g., import A as B) to wrap such that
+# every line contains exactly one member. For example, this formatting would be retained, rather than condensing to a
+# single line:
+lint.isort.force-wrap-aliases = true
+# Specify first-party packages for proper import grouping
+lint.isort.known-first-party = [ "models", "common" ]
+# Define the order of import sections
+lint.isort.section-order = [
+  "future",
+  "standard-library",
+  "third-party",
+  "first-party",
+  "local-folder",
+]
+# Use Google-style docstring convention
+lint.pydocstyle.convention = "google"
+# Maximum number of arguments for function
+lint.pylint.max-args = 6
+# Maximum number of branch statements in function
+lint.pylint.max-branches = 15
+# Maximum number of local variables in function
+lint.pylint.max-locals = 20
