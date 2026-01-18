@@ -19,7 +19,8 @@ class Dataset:
         data: Feature matrix, shape (n_samples, n_features).
         target: Target labels, shape (n_samples,).
 
-    Example:
+    Example::
+
         ```python
         # Load dataset
         dataset = Dataset.load("data/my_dataset.joblib")

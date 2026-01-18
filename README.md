@@ -14,11 +14,12 @@
 
 ```
 skeval/
-├── common/          # 通用评估与工具模块
+├── common/          # 通用评估与工具
 ├── models/          # 模型与融合方法实现
 ├── scripts/         # 实验入口脚本
 ├── data/            # 数据集与数据说明
 ├── ref/             # 参考资料与补充文档
+├── experiments/     # 实验定义
 └── pyproject.toml   # 项目配置与依赖定义
 ```
 
@@ -97,6 +98,19 @@ skeval/
 * 设计决策记录
 
 详见：[ref/README.md](ref/README.md)
+
+---
+
+## experiments/
+
+`experiments/` 目录用于存放**具体实验定义文件**，每个文件描述一个实验配置。
+
+实验文件通常包含：
+
+* 评估器实例化
+* 相关参数设置
+
+详见：[experiments/README.md](experiments/README.md)
 
 ---
 
@@ -201,6 +215,7 @@ __evaluator__ = StandardEvaluator(
 
 ```python
 from common.eval import BaseEvaluator
+
 
 class MyEvaluator(BaseEvaluator):
     def __init__(self, data_path: str, **kwargs):
